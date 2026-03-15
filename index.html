@@ -66,7 +66,10 @@
 <div class="controls">
   <button class="ctrl-btn" onclick="sortByCount()">&#x2191; Sort: least practiced first</button>
   <button class="ctrl-btn on" id="showHiddenBtn" onclick="toggleShowHidden()">Show hidden</button>
+  <button class="ctrl-btn" id="syncBtn" onclick="syncToGitHub()" style="background:#fff3e0;border-color:#e6a817;color:#7a4f00;">&#x2601; Save to GitHub</button>
+  <button class="ctrl-btn" onclick="loadFromGitHub()" style="background:#e8f4e8;border-color:#7ab87a;color:#3a6e3a;">&#x2193; Load from GitHub</button>
 </div>
+<div id="syncMsg" style="text-align:center;font-size:.75rem;color:#7a5c3a;margin-bottom:.5rem;min-height:1rem;"></div>
 
 <!-- ===== VOCABULARY ===== -->
 
@@ -191,6 +194,202 @@
     </div>
     <div class="item-actions">
       <button class="speak-btn" onclick="speak('apporter')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="group-label">&#x1F3EB; School &amp; Life</div>
+
+  <div class="item" data-id="v14">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>l'&#233;cole</div>
+      <div class="reveal"><div class="english">school</div><div class="pronun">leh-KOL</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('l\'&#233;cole')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v15">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>l'&#233;tude</div>
+      <div class="reveal"><div class="english">study</div><div class="pronun">leh-TOOD</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('l\'&#233;tude')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v16">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>le crayon</div>
+      <div class="reveal"><div class="english">pencil</div><div class="pronun">luh kreh-YOHN</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('le crayon')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v17">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>la musique</div>
+      <div class="reveal"><div class="english">music</div><div class="pronun">lah moo-ZEEK</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('la musique')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v18">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>la table</div>
+      <div class="reveal"><div class="english">table</div><div class="pronun">lah TAH-bluh</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('la table')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v19">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>la chaise</div>
+      <div class="reveal"><div class="english">chair</div><div class="pronun">lah SHEZ</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('la chaise')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v20">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>la classe</div>
+      <div class="reveal"><div class="english">class / classroom</div><div class="pronun">lah KLASS</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('la classe')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v21">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>la chambre</div>
+      <div class="reveal"><div class="english">room / bedroom</div><div class="pronun">lah SHAHM-bruh</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('la chambre')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v22">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>la maison</div>
+      <div class="reveal"><div class="english">home / house</div><div class="pronun">lah meh-ZOHN</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('la maison')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v23">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>l'ordinateur</div>
+      <div class="reveal"><div class="english">PC / computer</div><div class="pronun">lor-dee-nah-TUR</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('l\'ordinateur')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v24">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>l'IA</div>
+      <div class="reveal"><div class="english">AI (intelligence artificielle)</div><div class="pronun">leh ee-AH</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('intelligence artificielle')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v25">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>l'universit&#233;</div>
+      <div class="reveal"><div class="english">university</div><div class="pronun">loo-nee-vehr-see-TAY</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('l\'universit&#233;')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v26">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>l'&#233;cole primaire</div>
+      <div class="reveal"><div class="english">elementary school</div><div class="pronun">leh-KOL pree-MAIR</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('l\'&#233;cole primaire')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="group-label">&#x2B50; Adjectives</div>
+
+  <div class="item" data-id="v27">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">adj</span>bon / bonne</div>
+      <div class="reveal"><div class="english">good (m / f)</div><div class="pronun">BOHN / BON</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('bon')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v28">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">adj</span>mauvais / mauvaise</div>
+      <div class="reveal"><div class="english">bad (m / f)</div><div class="pronun">moh-VAY / moh-VEZ</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('mauvais')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v29">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">adj</span>comme ci comme &#xe7;a</div>
+      <div class="reveal"><div class="english">so so / not bad</div><div class="pronun">kom SEE kom SAH</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('comme ci comme &#xe7;a')">&#x1F50A;</button>
       <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
       <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
     </div>
@@ -382,8 +581,73 @@
 
 <script>
 const STORE = 'frVocab_v1';
+// ⬇️ GitHubトークンをここに入力してください（Privateリポジトリのみ）
+const GH_TOKEN = 'YOUR_TOKEN_HERE';
+const GH_REPO = 'hiro21lz/french-words-expressions';
+const GH_FILE = 'progress.json';
+
 function loadState() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch(e) { return {}; } }
 function saveState(s) { try { localStorage.setItem(STORE, JSON.stringify(s)); } catch(e) {} }
+
+function showMsg(msg, color) {
+  const el = document.getElementById('syncMsg');
+  el.textContent = msg;
+  el.style.color = color || '#7a5c3a';
+  setTimeout(() => el.textContent = '', 4000);
+}
+
+async function syncToGitHub() {
+  if (GH_TOKEN === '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') { showMsg('⚠️ トークンを設定してください', '#c0392b'); return; }
+  const btn = document.getElementById('syncBtn');
+  btn.textContent = '⏳ Saving...';
+  btn.disabled = true;
+  try {
+    // 既存ファイルのSHAを取得
+    let sha = null;
+    const getRes = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE}`, {
+      headers: { 'Authorization': `token ${GH_TOKEN}`, 'Accept': 'application/vnd.github.v3+json' }
+    });
+    if (getRes.ok) { const d = await getRes.json(); sha = d.sha; }
+
+    // progressをアップロード
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(state, null, 2))));
+    const body = { message: 'Update progress', content, ...(sha ? { sha } : {}) };
+    const putRes = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE}`, {
+      method: 'PUT',
+      headers: { 'Authorization': `token ${GH_TOKEN}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (putRes.ok) { showMsg('✅ GitHubに保存しました！', '#2c6e49'); }
+    else { showMsg('❌ 保存失敗: ' + putRes.status, '#c0392b'); }
+  } catch(e) { showMsg('❌ エラー: ' + e.message, '#c0392b'); }
+  btn.textContent = '☁️ Save to GitHub';
+  btn.disabled = false;
+}
+
+async function loadFromGitHub() {
+  if (GH_TOKEN === 'YOUR_TOKEN_HERE') { showMsg('⚠️ トークンを設定してください', '#c0392b'); return; }
+  showMsg('⏳ Loading...', '#7a5c3a');
+  try {
+    const res = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE}`, {
+      headers: { 'Authorization': `token ${GH_TOKEN}`, 'Accept': 'application/vnd.github.v3+json' }
+    });
+    if (!res.ok) { showMsg('📭 保存データなし', '#a07850'); return; }
+    const d = await res.json();
+    const loaded = JSON.parse(decodeURIComponent(escape(atob(d.content))));
+    state = loaded;
+    saveState(state);
+    // UIを更新
+    document.querySelectorAll('.item').forEach(item => {
+      const id = item.dataset.id;
+      if (state[id]) {
+        item.querySelector('.check-count').textContent = state[id].count || 0;
+        if (state[id].hidden) item.classList.add('hidden-item');
+        else item.classList.remove('hidden-item');
+      }
+    });
+    showMsg('✅ GitHubから読み込みました！', '#2c6e49');
+  } catch(e) { showMsg('❌ エラー: ' + e.message, '#c0392b'); }
+}
 
 let state = loadState();
 let showHidden = true;
