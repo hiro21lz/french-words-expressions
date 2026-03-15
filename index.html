@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>French Vocab Checker</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:#f7f4ef; color:#1a1208; min-height:100vh; padding:1.5rem 1rem 3rem; }
+  h1 { font-family:'DM Serif Display',serif; font-size:1.9rem; text-align:center; color:#2c1a0e; margin-bottom:.2rem; }
+  .sub { text-align:center; color:#8a6f55; font-size:.82rem; margin-bottom:1.4rem; }
+
+.tabs { display:flex; gap:.5rem; justify-content:center; margin-bottom:.8rem; flex-wrap:wrap; }
+.tab { padding:.4rem 1.1rem; border:1.5px solid #c8a97e; background:transparent; border-radius:20px; cursor:pointer; font-family:‘DM Sans’,sans-serif; font-size:.82rem; color:#7a5c3a; transition:all .2s; }
+.tab.active { background:#2c1a0e; color:#f7f4ef; border-color:#2c1a0e; }
+
+.controls { display:flex; justify-content:center; gap:.5rem; margin-bottom:1.2rem; flex-wrap:wrap; }
+.ctrl-btn { padding:.3rem .9rem; border:1px solid #d4bfa0; background:#fff; border-radius:4px; cursor:pointer; font-size:.78rem; color:#7a5c3a; font-family:‘DM Sans’,sans-serif; }
+.ctrl-btn.on { background:#e8f4e8; border-color:#7ab87a; color:#3a6e3a; }
+
+.section { display:none; max-width:640px; margin:0 auto; }
+.section.active { display:block; }
+.group-label { font-size:.68rem; letter-spacing:.15em; text-transform:uppercase; color:#c8a97e; margin:1.3rem 0 .5rem; font-weight:500; }
+
+.item { background:#fff; border:1px solid #e8ddd0; border-radius:6px; margin-bottom:.45rem; display:flex; align-items:stretch; overflow:hidden; transition:box-shadow .15s; }
+.item:hover { box-shadow:0 2px 8px rgba(44,26,14,.08); }
+.item.hidden-item { opacity:.35; }
+
+.item-body { flex:1; padding:.8rem 1rem; cursor:pointer; user-select:none; }
+.french { font-family:‘DM Serif Display’,serif; font-size:1.05rem; color:#2c1a0e; }
+.tag { display:inline-block; font-size:.62rem; letter-spacing:.07em; text-transform:uppercase; background:#f3ece3; color:#a07850; border-radius:3px; padding:.1rem .35rem; margin-right:.35rem; vertical-align:middle; }
+
+.reveal { display:none; margin-top:.5rem; padding-top:.4rem; border-top:1px dashed #e8ddd0; }
+.item.open .reveal { display:block; }
+.english { font-size:.93rem; color:#2c6e49; font-weight:500; margin-bottom:.18rem; }
+.pronun { font-size:.82rem; color:#c8602a; font-style:italic; }
+
+.item-actions { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.45rem; padding:.6rem .65rem; background:#faf7f3; border-left:1px solid #ede5d8; min-width:50px; }
+.speak-btn { background:none; border:1px solid #d4bfa0; border-radius:50%; width:27px; height:27px; cursor:pointer; font-size:.8rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.speak-btn:hover { background:#f3ece3; }
+
+.check-area { display:flex; flex-direction:column; align-items:center; gap:1px; }
+.check-box { width:20px; height:20px; border:1.5px solid #c8a97e; border-radius:3px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:.75rem; background:#fff; transition:all .12s; flex-shrink:0; }
+.check-box.flash { background:#2c1a0e; border-color:#2c1a0e; color:#fff; }
+.check-count { font-size:.65rem; color:#a07850; font-weight:500; min-width:16px; text-align:center; }
+
+.hide-btn { background:none; border:none; cursor:pointer; font-size:.78rem; color:#cbb89a; padding:0; line-height:1; }
+.hide-btn:hover { color:#c0392b; }
+
+.tip { font-size:.78rem; text-align:center; color:#a09080; margin-top:1.5rem; }
+</style>
+
+</head>
+<body>
+
+<h1>French Vocab &#x1F1EB;&#x1F1F7;</h1>
+<p class="sub">Tap a card to reveal English + pronunciation &nbsp;&#xB7;&nbsp; &#x1F50A; hear it in French &nbsp;&#xB7;&nbsp; &#x2713; count your practice</p>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('vocab',this)">Vocabulary</button>
+  <button class="tab" onclick="showTab('expr',this)">Expressions</button>
+</div>
+
+<div class="controls">
+  <button class="ctrl-btn" onclick="sortByCount()">&#x2191; Sort: least practiced first</button>
+  <button class="ctrl-btn on" id="showHiddenBtn" onclick="toggleShowHidden()">Show hidden</button>
+</div>
+
+<!-- ===== VOCABULARY ===== -->
+
+<div class="section active" id="vocab">
+
+  <div class="group-label">&#x2615; Nouns</div>
+
+  <div class="item" data-id="v1">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>un croissant</div>
+      <div class="reveal"><div class="english">a croissant</div><div class="pronun">uhn krwah-SAHN</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('un croissant')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)" title="Hide">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v2">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>un cappuccino</div>
+      <div class="reveal"><div class="english">a cappuccino</div><div class="pronun">uhn kah-poo-CHEE-no</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('un cappuccino')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v3">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>un caf&#233;</div>
+      <div class="reveal"><div class="english">a coffee / espresso</div><div class="pronun">uhn kah-FAY</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('un caf\u00e9')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v4">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>un caf&#233; au lait</div>
+      <div class="reveal"><div class="english">coffee with milk</div><div class="pronun">uhn kah-FAY oh LAY</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('un caf\u00e9 au lait')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v5">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">noun</span>l&#x2019;addition</div>
+      <div class="reveal"><div class="english">the bill / check</div><div class="pronun">lah-dee-SYOHN</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('l\u2019addition')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="group-label">&#x1F524; Verbs</div>
+
+  <div class="item" data-id="v6">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">verb</span>voudrais (vouloir)</div>
+      <div class="reveal"><div class="english">would like (to want)</div><div class="pronun">voo-DRAY (voo-LWAR)</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('voudrais')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v7">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">verb</span>avoir</div>
+      <div class="reveal"><div class="english">to have</div><div class="pronun">ah-VWAR</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('avoir')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v8">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">verb</span>peux (pouvoir)</div>
+      <div class="reveal"><div class="english">can (to be able to)</div><div class="pronun">puh (poo-VWAR)</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('pouvoir')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v9">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">verb</span>manger</div>
+      <div class="reveal"><div class="english">to eat</div><div class="pronun">mahn-ZHAY</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('manger')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v10">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">verb</span>apporter</div>
+      <div class="reveal"><div class="english">to bring</div><div class="pronun">ah-por-TAY</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('apporter')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="group-label">&#x1F4CC; Other Words</div>
+
+  <div class="item" data-id="v11">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">adverb</span>ici</div>
+      <div class="reveal"><div class="english">here</div><div class="pronun">ee-SEE</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('ici')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v12">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">adj</span>chaud / chaude</div>
+      <div class="reveal"><div class="english">hot (m / f)</div><div class="pronun">SHOH / SHOHD</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('chaud')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="v13">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french"><span class="tag">conj</span>ou</div>
+      <div class="reveal"><div class="english">or</div><div class="pronun">oo</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('ou')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== EXPRESSIONS ===== -->
+
+<div class="section" id="expr">
+
+  <div class="group-label">&#x1F44B; Basic Greetings</div>
+
+  <div class="item" data-id="e1">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french">Bonjour !</div>
+      <div class="reveal"><div class="english">Good morning / Hello!</div><div class="pronun">bohn-ZHOOR</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('Bonjour')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="e2">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french">Merci beaucoup !</div>
+      <div class="reveal"><div class="english">Thank you very much!</div><div class="pronun">mehr-SEE boh-KOO</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('Merci beaucoup')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="e3">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french">S&#x2019;il vous pla&#238;t</div>
+      <div class="reveal"><div class="english">Please (formal)</div><div class="pronun">seel voo PLAY</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('S\u2019il vous pla\u00eet')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="e4">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french">S&#x2019;il te pla&#238;t</div>
+      <div class="reveal"><div class="english">Please (casual)</div><div class="pronun">seel tuh PLAY</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('S\u2019il te pla\u00eet')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="group-label">&#x2615; Ordering at a Caf&#233;</div>
+
+  <div class="item" data-id="e5">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french">Je voudrais&#x2026; s&#x2019;il vous pla&#238;t.</div>
+      <div class="reveal"><div class="english">I would like&#x2026; please.</div><div class="pronun">zhuh voo-DRAY&#x2026; seel voo PLAY</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('Je voudrais, s\u2019il vous pla\u00eet')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="e6">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french">Est-ce que je peux avoir&#x2026; ?</div>
+      <div class="reveal"><div class="english">Can I have&#x2026; ?</div><div class="pronun">es-kuh zhuh puh ah-VWAR</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('Est-ce que je peux avoir')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="e7">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french">C&#x2019;est pour ici.</div>
+      <div class="reveal"><div class="english">For here. (dine in)</div><div class="pronun">say poor ee-SEE</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('C\u2019est pour ici')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="e8">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french">C&#x2019;est &#xe0; emporter.</div>
+      <div class="reveal"><div class="english">To go. (take away)</div><div class="pronun">say tah ahm-por-TAY</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('C\u2019est \u00e0 emporter')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="e9">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french">Pour manger ici ou &#xe0; emporter ?</div>
+      <div class="reveal"><div class="english">For here or to go?</div><div class="pronun">poor mahn-ZHAY ee-SEE oo ah ahm-por-TAY</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('Pour manger ici ou \u00e0 emporter')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="e10">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french">L&#x2019;addition, s&#x2019;il vous pla&#238;t.</div>
+      <div class="reveal"><div class="english">The bill, please.</div><div class="pronun">lah-dee-SYOHN, seel voo PLAY</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('L\u2019addition, s\u2019il vous pla\u00eet')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+  <div class="item" data-id="e11">
+    <div class="item-body" onclick="flipCard(this.parentElement)">
+      <div class="french">Voil&#xe0;.</div>
+      <div class="reveal"><div class="english">Here you go. / There it is.</div><div class="pronun">vwah-LAH</div></div>
+    </div>
+    <div class="item-actions">
+      <button class="speak-btn" onclick="speak('Voil\u00e0')">&#x1F50A;</button>
+      <div class="check-area"><div class="check-box" onclick="doCheck(this)"></div><div class="check-count">0</div></div>
+      <button class="hide-btn" onclick="hideItem(this)">&#x2715;</button>
+    </div>
+  </div>
+
+</div>
+
+<p class="tip">&#x1F4A1; More words added as we learn together</p>
+
+<script>
+const STORE = 'frVocab_v1';
+function loadState() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch(e) { return {}; } }
+function saveState(s) { try { localStorage.setItem(STORE, JSON.stringify(s)); } catch(e) {} }
+
+let state = loadState();
+let showHidden = true;
+
+// Init all items from saved state
+document.querySelectorAll('.item').forEach(item => {
+  const id = item.dataset.id;
+  if (!state[id]) state[id] = { count: 0, hidden: false };
+  item.querySelector('.check-count').textContent = state[id].count;
+  if (state[id].hidden) item.classList.add('hidden-item');
+});
+saveState(state);
+
+// Flip card: hide French, show English + pronunciation
+function flipCard(item) {
+  item.classList.toggle('open');
+}
+
+// Web Speech API — French voice
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = 'fr-FR';
+  utt.rate = 0.85;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utt);
+}
+
+// Check: increment count, flash box
+function doCheck(box) {
+  const item = box.closest('.item');
+  const id = item.dataset.id;
+  state[id].count++;
+  item.querySelector('.check-count').textContent = state[id].count;
+  saveState(state);
+  box.classList.add('flash');
+  setTimeout(() => box.classList.remove('flash'), 280);
+}
+
+// Hide item (mark as hidden, persist)
+function hideItem(btn) {
+  const item = btn.closest('.item');
+  const id = item.dataset.id;
+  state[id].hidden = true;
+  saveState(state);
+  item.classList.add('hidden-item');
+  if (!showHidden) item.style.display = 'none';
+}
+
+// Toggle show/hide hidden items
+function toggleShowHidden() {
+  showHidden = !showHidden;
+  document.getElementById('showHiddenBtn').classList.toggle('on', showHidden);
+  document.querySelectorAll('.item.hidden-item').forEach(item => {
+    item.style.display = showHidden ? 'flex' : 'none';
+  });
+}
+
+// Sort all items in both sections by practice count ascending
+function sortByCount() {
+  ['vocab','expr'].forEach(secId => {
+    const sec = document.getElementById(secId);
+    const items = [...sec.querySelectorAll('.item')];
+    items.sort((a,b) => (state[a.dataset.id]?.count||0) - (state[b.dataset.id]?.count||0));
+    items.forEach(item => sec.appendChild(item));
+    // Remove group labels after sort (they'd be misplaced) — keep them at top
+  });
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>
